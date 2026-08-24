@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Apk — Web → PWA</title>
+<meta name="theme-color" content="#7c3aed">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#05060b;--panel:rgba(16,18,30,.72);--line:rgba(255,255,255,.1);--text:#f7f7fb;--muted:#9ca3b5;--a:#7c3aed;--b:#06b6d4;--c:#3b82f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 15%,rgba(124,58,237,.18),transparent 28%),radial-gradient(circle at 85% 30%,rgba(6,182,212,.12),transparent 25%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%);z-index:-1}
+header{height:72px;border-bottom:1px solid var(--line);backdrop-filter:blur(20px);background:rgba(5,6,11,.55);position:sticky;top:0;z-index:10}.nav{max-width:1180px;margin:auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px}.brand{font-family:"Space Grotesk";font-weight:700;font-size:20px}.brand span{color:#a78bfa}.nav button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 14px;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:72px 20px 80px}.hero{text-align:center;padding:45px 0 55px}.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid rgba(167,139,250,.28);background:rgba(124,58,237,.1);border-radius:999px;color:#c4b5fd;font-size:13px}.dot{width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 14px #22d3ee}.hero h1{font-family:"Space Grotesk";font-size:clamp(42px,7vw,82px);line-height:.98;margin:22px auto 18px;max-width:900px;letter-spacing:-3px}.grad{background:linear-gradient(90deg,#a78bfa,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:680px;margin:auto;font-size:17px;line-height:1.7}
+.card{background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 70px rgba(0,0,0,.35);backdrop-filter:blur(18px);border-radius:22px}.builder{padding:22px;max-width:980px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b7bdcc}.field input,.field select{width:100%;background:#0b0d15;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;outline:none}.field input:focus,.field select:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(124,58,237,.12)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:12px;padding:13px 18px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(100deg,var(--a),var(--c));color:#fff;box-shadow:0 0 28px rgba(124,58,237,.28)}.secondary{background:#11131d;color:#fff;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.step{padding:20px}.num{font-family:"Space Grotesk";font-size:13px;color:#a78bfa}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}.process{padding:28px;max-width:980px;margin:25px auto}.bar{height:9px;background:#171925;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .5s}.log{font-family:ui-monospace,monospace;color:#aeb7c9;background:#080910;border:1px solid var(--line);padding:16px;border-radius:14px;margin-top:16px;min-height:120px;line-height:1.7}
+.result{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:25px}.preview{padding:14px;min-height:500px}.preview-head{display:flex;align-items:center;gap:8px;padding:8px 5px 14px}.preview-head span{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:14px 0 #f59e0b,28px 0 #22c55e}.frame{width:100%;height:430px;border:1px solid var(--line);border-radius:14px;background:#fff}.side{padding:22px}.side h2{margin-top:0}.meta{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:13px}.meta b{color:#fff}.note{font-size:12px;color:#8f98ab;line-height:1.6;margin-top:16px}.footer{text-align:center;color:#70798d;font-size:12px;padding:30px}
+@media(max-width:760px){.grid,.steps,.result{grid-template-columns:1fr}.hero{padding-top:25px}.hero h1{letter-spacing:-2px}.frame{height:360px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">Generator <span>Apk</span></div><button onclick="scrollToBuilder()">Create App</button></div></header>
+
+<main>
+<section class="hero">
+  <div class="pill"><i class="dot"></i> Web → Installable PWA</div>
+  <h1>Ubah website jadi <span class="grad">aplikasi.</span></h1>
+  <p>Masukkan URL, atur identitas aplikasi, preview hasilnya, lalu download paket PWA yang siap di-host dan di-install di perangkat modern.</p>
+</section>
+
+<section id="builder" class="card builder">
+  <div class="grid">
+    <div class="field full"><label>WEBSITE URL</label><input id="url" placeholder="https://contoh.com" value="https://example.com"></div>
+    <div class="field"><label>NAMA APLIKASI</label><input id="appName" value="My Web App"></div>
+    <div class="field"><label>WARNA TEMA</label><input id="theme" type="color" value="#7c3aed"></div>
+    <div class="field"><label>URL IKON (opsional)</label><input id="icon" placeholder="https://.../icon.png"></div>
+    <div class="field"><label>SPLASH / BACKGROUND</label><input id="splash" type="color" value="#05060b"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="startBuild()">⚡ Generate App</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+</section>
+
+<section id="process" class="card process hidden">
+  <div style="display:flex;justify-content:space-between;gap:10px"><b>Generating your app</b><span id="percent">0%</span></div>
+  <div class="bar" style="margin-top:12px"><div class="fill" id="fill"></div></div>
+  <div class="log" id="log"></div>
+</section>
+
+<section id="result" class="result hidden">
+  <div class="card preview">
+    <div class="preview-head"><span></span><b style="margin-left:25px">App Preview</b></div>
+    <iframe id="previewFrame" class="frame" sandbox="allow-scripts allow-forms allow-popups allow-same-origin"></iframe>
+  </div>
+  <aside class="card side">
+    <h2 id="resultName">My Web App</h2>
+    <div class="meta"><span>Format</span><b>PWA</b></div>
+    <div class="meta"><span>Manifest</span><b>Ready</b></div>
+    <div class="meta"><span>Service Worker</span><b>Ready</b></div>
+    <div class="actions"><button class="primary" onclick="downloadPackage()">⬇ Download PWA</button><button class="secondary" onclick="installApp()">＋ Install App</button></div>
+    <p class="note">Catatan: preview menggunakan iframe. Sebagian website memblokir iframe melalui X-Frame-Options/CSP. Tombol Install akan muncul bila halaman ini sendiri sudah disajikan sebagai PWA melalui HTTPS/localhost.</p>
+  </aside>
+</section>
+
+<section class="steps">
+  <div class="card step"><div class="num">01 / INPUT</div><h3>Paste URL</h3><p>Masukkan alamat website yang ingin dijadikan aplikasi.</p></div>
+  <div class="card step"><div class="num">02 / CONFIG</div><h3>Customize</h3><p>Atur nama, ikon, tema, dan splash screen sesuai brand.</p></div>
+  <div class="card step"><div class="num">03 / BUILD</div><h3>Install</h3><p>Generate manifest dan service worker untuk paket PWA.</p></div>
+</section>
+</main>
+<div class="footer">Generator Apk • futuristic web-to-PWA builder</div>
+
+<script>
+let built={};
+const $=id=>document.getElementById(id);
+function scrollToBuilder(){$('builder').scrollIntoView({behavior:'smooth'})}
+function resetForm(){['url','appName','icon'].forEach(x=>$(x).value='');$('url').value='https://example.com';$('appName').value='My Web App';$('theme').value='#7c3aed';$('splash').value='#05060b';$('result').classList.add('hidden')}
+function normalizeUrl(v){if(!/^https?:\\/\\//i.test(v)) return 'https://'+v; return v}
+function startBuild(){
+ const url=normalizeUrl($('url').value.trim()), name=$('appName').value.trim()||'My Web App';
+ if(!url) return alert('Masukkan URL website terlebih dahulu.');
+ built={url,name,theme:$('theme').value,icon:$('icon').value.trim(),splash:$('splash').value};
+ $('process').classList.remove('hidden');$('result').classList.add('hidden');scrollToBuilder();
+ const lines=['Initializing Generator Apk...','Validating URL: '+url,'Creating manifest.json...','Creating service-worker.js...','Preparing app shell...','Generating install package...','Build complete ✓'];
+ let i=0;
+ const timer=setInterval(()=>{i++;const pct=Math.min(100,Math.round(i/lines.length*100));$('fill').style.width=pct+'%';$('percent').textContent=pct+'%';$('log').innerHTML+=lines[i-1]+'<br>';if(i>=lines.length){clearInterval(timer);setTimeout(showResult,400)}},450);
+}
+function showResult(){
+ $('resultName').textContent=built.name;
+ $('result').classList.remove('hidden');
+ $('previewFrame').src=built.url;
+ $('result').scrollIntoView({behavior:'smooth'});
+}
+function manifest(){
+ return JSON.stringify({name:built.name,short_name:built.name,start_url:built.url,display:'standalone',theme_color:built.theme,background_color:built.splash,icons:built.icon?[{src:built.icon,sizes:'512x512',type:'image/png'}]:[]},null,2);
+}
+function sw(){return `const CACHE='generator-apk-v1';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{});`}
+function downloadFile(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadPackage(){
+ const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${built.theme}"><link rel="manifest" href="manifest.json"><style>html,body,iframe{margin:0;width:100%;height:100%;border:0}</style></head><body><iframe src="${built.url}" title="${built.name}"></iframe><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js');<\\/script></body></html>`;
+ const files=[['index.html',html],['manifest.json',manifest()],['service-worker.js',sw()],['README.txt','Generated by Generator Apk. Host this folder on HTTPS to enable PWA installation.']];
+ const zip=new JSZip();
+ files.forEach(([n,d])=>zip.file(n,d));
+ zip.generateAsync({type:'blob'}).then(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(built.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()||'web-app')+'-pwa.zip';a.click()});
+}
+async function installApp(){
+ if(!('serviceWorker' in navigator) || !('BeforeInstallPromptEvent' in window)){alert('Install App tersedia setelah website Generator Apk ini di-host via HTTPS/localhost dan browser mendukung PWA. Untuk sekarang gunakan Download PWA.');return}
+ alert('Untuk instalasi, host paket hasil generate di HTTPS lalu buka kembali di browser yang mendukung PWA.');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body></html>
